@@ -1,0 +1,36 @@
+<!DOCTYPE html><html lang='fa' dir='rtl'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>Happy Birthday Yegane</title>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;font-family:Arial;background:radial-gradient(circle at top,#4c1d95,#0f172a 70%);color:#fff}
+#stars,#confetti{position:fixed;inset:0}
+.center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center}
+h1{font-size:3em}.card{background:rgba(255,255,255,.08);backdrop-filter:blur(8px);padding:28px;border-radius:24px;max-width:760px}
+button{padding:14px 28px;border:none;border-radius:40px;background:#fbbf24;font-size:1.1em;cursor:pointer}
+.hidden{display:none}.cake{font-size:90px}
+.balloon{position:fixed;bottom:-120px;font-size:42px;animation:up linear infinite}
+@keyframes up{to{transform:translateY(-120vh)}}
+.conf{position:fixed;top:-10px;width:8px;height:14px;animation:fall 4s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+.type{border-left:2px solid #fff;white-space:pre-line}
+</style></head><body>
+<canvas id='stars'></canvas><div id='confetti'></div>
+<div class='center'><div class='card'>
+<div id='p1'><h1>🎂 تولدت مبارک یگانه 🎂</h1><p>✨ امروز روزیه که دنیا یک آدم فوق‌العاده دیگه رو به خودش دید.</p><button onclick='start()'>🎁 شروع سورپرایز</button></div>
+<div id='p2' class='hidden'><div id='text' class='type'></div><div class='cake' id='cake'>🎂🕯️</div><button onclick='blow()'>🕯️ شمع رو فوت کن</button><p id='end' class='hidden'>🎊 امیدوارم آرزویی که کردی خیلی زود به واقعیت تبدیل بشه.<br>روز فوق‌العاده‌ای داشته باشی. 💙</p></div>
+</div></div>
+<script>
+const msg=`🎉 یگانه، تولدت مبارک! 🥳
+
+امیدوارم سال جدید زندگیت پر از اتفاق‌های خوب، لبخندهای واقعی و خبرهای خوش باشه.
+
+امیدوارم هر هدفی که برای خودت داری، قدم‌به‌قدم بهش برسی و هیچ‌وقت انگیزه و انرژی قشنگت رو از دست ندی.
+
+امروز فقط از لحظه‌هات لذت ببر، بخند و حسابی خوش بگذرون. 🌸`;
+function balloons(){for(let i=0;i<20;i++){let b=document.createElement('div');b.className='balloon';b.textContent='🎈';b.style.left=Math.random()*100+'vw';b.style.animationDuration=(8+Math.random()*8)+'s';document.body.appendChild(b);}}
+balloons();
+function rain(){for(let i=0;i<180;i++){let d=document.createElement('div');d.className='conf';d.style.left=Math.random()*100+'vw';d.style.background=['#fbbf24','#60a5fa','#34d399','#f472b6'][i%4];document.body.appendChild(d);setTimeout(()=>d.remove(),4200);}}
+function start(){p1.classList.add('hidden');p2.classList.remove('hidden');rain();let i=0;let t=setInterval(()=>{text.textContent=msg.slice(0,++i);if(i>=msg.length)clearInterval(t)},25);}
+function blow(){cake.textContent='🎂';end.classList.remove('hidden');rain();}
+const c=stars,ctx=c.getContext('2d');function rs(){c.width=innerWidth;c.height=innerHeight}rs();onresize=rs;let s=[...Array(140)].map(()=>({x:Math.random()*c.width,y:Math.random()*c.height,r:Math.random()*2+1}));
+(function a(){ctx.clearRect(0,0,c.width,c.height);s.forEach(o=>{ctx.fillStyle='white';ctx.globalAlpha=Math.random();ctx.beginPath();ctx.arc(o.x,o.y,o.r,0,6.28);ctx.fill();});requestAnimationFrame(a)})();
+</script></body></html>
